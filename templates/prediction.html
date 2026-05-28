@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Nova | Smart Energy Analyzer</title>
+    <!-- Google Fonts + Modern Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 20% 30%, #eef2ff, #e0e7ff);
+            background-attachment: fixed;
+            color: #0f172a;
+            line-height: 1.5;
+            padding-bottom: 80px;
+        }
+
+        /* Modern scroll */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 10px;
+        }
+
+        /* glassmorphic navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.25);
+            padding: 14px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-brand {
+            font-weight: 800;
+            font-size: 1.35rem;
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.3px;
+        }
+
+        .nav-brand svg {
+            stroke: #3b82f6;
+            stroke-width: 2.2;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 40px;
+            transition: all 0.25s ease;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-home {
+            color: #1e293b;
+            background: #f8fafc;
+        }
+        .btn-home:hover {
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+            border-color: #bfdbfe;
+        }
+        .btn-logout {
+            color: #dc2626;
+            background: #fff5f5;
+        }
+        .btn-logout:hover {
+            background: #fee2e2;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.15);
+        }
+
+        /* main container */
+        .container {
+            max-width: 1360px;
+            margin: 40px auto 0;
+            padding: 0 28px;
+        }
+
+        .dashboard-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0,0,0,0.02);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            padding: 36px 40px;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            background: linear-gradient(125deg, #0f2b5e, #2563eb);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            margin: 32px 0 24px 0;
+            color: #0f172a;
+            border-left: 5px solid #3b82f6;
+            padding-left: 18px;
+            letter-spacing: -0.3px;
+        }
+
+        /* Modern Form */
+        form {
+            background: rgba(248, 250, 252, 0.8);
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            padding: 28px 32px;
+            margin-bottom: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 24px;
+            border: 1px solid #eef2ff;
+            box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-group {
+            flex: 2;
+            min-width: 240px;
+        }
+        label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #4b5563;
+            margin-bottom: 6px;
+            display: block;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 1rem;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 24px;
+            background: #ffffff;
+            transition: all 0.2s;
+            font-weight: 500;
+            outline: none;
+        }
+        input[type="number"]:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+        }
+        button[type="submit"] {
+            background: linear-gradient(105deg, #2563eb, #1e40af);
+            padding: 0 36px;
+            height: 56px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(105deg, #1e40af, #1e3a8a);
+            box-shadow: 0 12px 22px -8px #1e40af;
+        }
+
+        /* stats grid — ultra-modern cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+            margin: 20px 0 32px;
+        }
+        .stat-card {
+            padding: 24px 22px;
+            border-radius: 32px;
+            transition: all 0.3s;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,240,0.5);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px -10px rgba(0,0,0,0.1);
+        }
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 36px -16px rgba(0,0,0,0.2);
+        }
+        .card-predicted { background: linear-gradient(125deg, #eff6ff, #dbeafe); border-left: 6px solid #3b82f6; }
+        .card-actual { background: linear-gradient(125deg, #f5f3ff, #ede9fe); border-left: 6px solid #8b5cf6; }
+        .card-bill { background: linear-gradient(125deg, #ecfdf5, #d1fae5); border-left: 6px solid #10b981; }
+        .card-usage { background: linear-gradient(125deg, #fffbeb, #fef3c7); border-left: 6px solid #f59e0b; }
+
+        .stat-label {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 12px;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #0c0f1c;
+        }
+
+        /* ========== AI REVOLUTION PANEL ========== */
+        .ai-optimizer-panel {
+            background: linear-gradient(135deg, rgba(15, 25, 55, 0.9), rgba(30, 58, 138, 0.85));
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            margin: 40px 0 48px;
+            padding: 28px 32px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .ai-optimizer-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 20%, rgba(59,130,246,0.2), transparent 70%);
+            pointer-events: none;
+        }
+        .ai-optimizer-panel h2 {
+            border-left: none;
+            color: white;
+            margin: 0 0 20px 0;
+            padding-left: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .ai-optimizer-panel h2 svg {
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+        .ai-content {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #f1f5f9;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 24px 28px;
+            border-radius: 28px;
+            font-weight: 450;
+            letter-spacing: 0.2px;
+            border: 1px solid rgba(255,255,255,0.15);
+            backdrop-filter: blur(4px);
+            transition: all 0.2s;
+        }
+        /* advanced typography inside AI suggestion */
+        .ai-content br {
+            margin-bottom: 12px;
+            content: '';
+            display: block;
+        }
+        .ai-content {
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .ai-content::first-line {
+            font-weight: 600;
+            color: #bfdbfe;
+        }
+        .ai-content:hover {
+            background: rgba(0, 0, 0, 0.45);
+            border-color: #3b82f6;
+        }
+        /* Add subtle glowing bullet style for lines that look like tips */
+        .ai-content {
+            background-image: radial-gradient(circle at 2px 10px, #3b82f6 1px, transparent 1px);
+            background-size: 16px 24px;
+            background-repeat: no-repeat;
+            background-position: 0 12px;
+        }
+
+        /* graphs grid with modern cards */
+        .graphs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+            gap: 32px;
+            margin-top: 16px;
+        }
+        .graph-card {
+            background: rgba(255,255,240,0.9);
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            padding: 18px 20px 24px;
+            transition: all 0.25s;
+            border: 1px solid #eef2ff;
+            box-shadow: 0 12px 18px -12px rgba(0,0,0,0.1);
+        }
+        .graph-card:hover {
+            transform: scale(1.01);
+            border-color: #93c5fd;
+            background: #ffffff;
+        }
+        .graph-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px dashed #cbd5e1;
+            padding-bottom: 10px;
+        }
+        .graph-card img {
+            width: 100%;
+            border-radius: 20px;
+            background: #f8fafc;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+        }
+
+        hr {
+            margin: 32px 0;
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, #cbd5e1, #3b82f6, #cbd5e1);
+            opacity: 0.4;
+        }
+
+        @media (max-width: 780px) {
+            .container { padding: 0 20px; }
+            .dashboard-card { padding: 24px; }
+            .graphs-grid { grid-template-columns: 1fr; }
+            .stat-value { font-size: 1.9rem; }
+            .ai-optimizer-panel { padding: 20px; }
+            .ai-content { padding: 18px; }
+            h1 { font-size: 1.8rem; }
+        }
+        
+        /* helper animation */
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(15px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .stats-grid, .ai-optimizer-panel, .graphs-grid {
+            animation: fadeSlide 0.5s ease-out;
+        }
+        .btn-nav, button[type="submit"] {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<!-- premium glass header -->
+<header class="navbar">
+    <div class="nav-brand">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        <span>Nova<span style="color:#3b82f6;">|Energy</span></span>
+    </div>
+    <div class="nav-actions">
+        <a href="/" class="btn-nav btn-home">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Home
+        </a>
+        <a href="/logout" class="btn-nav btn-logout">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Logout
+        </a>
+    </div>
+</header>
+
+<div class="container">
+    <div class="dashboard-card">
+        <h1>
+            <span>⚡ Smart Energy Analyzer</span>
+        </h1>
+
+        <!-- enhanced form section -->
+        <form method="POST" action="/prediction">
+            <div class="form-group">
+                <label>📊 DATASET ROW INDEX</label>
+                <input type="number" id="row_number" name="row_number" placeholder="e.g., 105 — target consumption record" required>
+            </div>
+            <button type="submit">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Predict & Analyze
+            </button>
+        </form>
+
+        {% if result %}
+        <hr>
+
+        <h2>📈 Performance Metrics</h2>
+        <div class="stats-grid">
+            <div class="stat-card card-predicted">
+                <div class="stat-label">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M12 22V12"/></svg>
+                    Forecasted Load
+                </div>
+                <div class="stat-value">{{ result.predicted_energy }}</div>
+                <div style="font-size:0.7rem; margin-top:6px;">kWh · AI regression</div>
+            </div>
+            <div class="stat-card card-actual">
+                <div class="stat-label">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Actual Energy
+                </div>
+                <div class="stat-value">{{ result.actual_energy }}</div>
+                <div style="font-size:0.7rem;">ground truth (kWh)</div>
+            </div>
+            <div class="stat-card card-bill">
+                <div class="stat-label">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2s2-.9 2-2-0.9-2-2-2z"/></svg>
+                    Estimated Bill
+                </div>
+                <div class="stat-value">₹ {{ result.bill }}</div>
+            </div>
+            <div class="stat-card card-usage">
+                <div class="stat-label">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20L22 20"/><path d="M4 16L8 8L12 12L16 4L20 12"/></svg>
+                    Efficiency Tier
+                </div>
+                <div class="stat-value">{{ result.usage }}</div>
+                <div style="font-size:0.7rem;">AI classification</div>
+            </div>
+        </div>
+
+        <!-- ULTRA MODERN AI OPTIMIZER PANEL - completely reimagined style -->
+        <div class="ai-optimizer-panel">
+            <h2>
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
+                    <path d="M12 2a10 10 0 1 0 10 10 10 10 0 0 0-10-10z" />
+                    <path d="M12 6v4l3 3" />
+                    <circle cx="12" cy="12" r="1" fill="white" />
+                    <path d="M12 16v.01" />
+                </svg>
+                ✦ NEURAL OPTIMIZER ENGINE ✦
+            </h2>
+            <div class="ai-content">
+                {{ result.ai_result | replace('\n', '<br>') | safe }}
+            </div>
+            <div style="margin-top: 18px; display: flex; justify-content: flex-end;">
+                <span style="background: rgba(255,255,255,0.2); border-radius: 60px; padding: 4px 14px; font-size:0.7rem; font-weight: 500; color:#e0f2fe;">generative insight · real-time</span>
+            </div>
+        </div>
+
+        <!-- Analytics Dashboard Header -->
+        <h2>🔬 Cognitive Data Visuals</h2>
+        <div class="graphs-grid">
+            <div class="graph-card">
+                <h3>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    Energy Trend Sequence
+                </h3>
+                <img src="data:image/png;base64,{{ graph1 }}" alt="Consumption Trend">
+            </div>
+            <div class="graph-card">
+                <h3>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2"><path d="M2 20L22 20"/><path d="M4 16L10 4L14 12L20 8"/></svg>
+                    Actual vs Predicted
+                </h3>
+                <img src="data:image/png;base64,{{ graph2 }}" alt="Actual vs Predicted">
+            </div>
+            <div class="graph-card">
+                <h3>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9z"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/></svg>
+                    Density & Cluster
+                </h3>
+                <img src="data:image/png;base64,{{ graph3 }}" alt="Usage Distribution">
+            </div>
+            <div class="graph-card">
+                <h3>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                    Feature Correlation
+                </h3>
+                <img src="data:image/png;base64,{{ graph4 }}" alt="Correlation Matrix">
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- subtle script-free, only aesthetics (no backend affect) -->
+</body>
+</html>
