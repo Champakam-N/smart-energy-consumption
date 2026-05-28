@@ -117,12 +117,9 @@ project/
 ├── static/
 ├── templates/
 ├── database.db
-├── processed_energy_dataset.csv
-├── energy_xgboost_model.pkl
 ├── app.py
 ├── requirements.txt
 ├── README.md
-└── .env
 
 ---
 
